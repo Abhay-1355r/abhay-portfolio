@@ -442,27 +442,21 @@ function Education() {
           <p>In progress at IIIT Allahabad</p>
         </div>
         <div className="subject-grid">
-          {educationRecord.currentCoursework.map((course, i) => {
-            const Icon = ICON_MAP[course.icon] || BookOpen;
-            return (
-              <m.article
-                className="subject-card paper-card"
-                key={course.name}
-                whileHover={{ y: -4 }}
-                transition={UI_SPRING}
-              >
-                <div className="subject-card-top">
-                  <span className="subject-icon">
-                    <Icon size={19} aria-hidden="true" />
-                  </span>
-                  <span className="subject-index">{String(i + 1).padStart(2, "0")}</span>
-                </div>
+          {educationRecord.currentCoursework.map((course, i) => (
+            <m.article
+              className="subject-card paper-card"
+              key={course.name}
+              whileHover={{ y: -4 }}
+              transition={UI_SPRING}
+            >
+              <div className="subject-card-top">
                 <span className="subject-kind">{course.semester}</span>
-                <h3>{course.name}</h3>
-                <p>{course.summary}</p>
-              </m.article>
-            );
-          })}
+                <span className="subject-index">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <h3>{course.name}</h3>
+              <p>{course.summary}</p>
+            </m.article>
+          ))}
         </div>
       </div>
     </section>
