@@ -42,11 +42,10 @@ export default function ResumeSection() {
   return (
     <section className="content-section resume-section" id="resume">
       <div className="section-title">
-        <p className="section-eyebrow">RESUME / CV</p>
-        <h2>ATS-friendly one-page summary.</h2>
+        <h2>Resume</h2>
         <p className="section-description">
-          Compiled strictly from verified academic details, skills, and active projects. Print or
-          save as PDF directly from your browser.
+          One-page ATS-friendly summary compiled from verified academic records, skills, and
+          project work.
         </p>
       </div>
 

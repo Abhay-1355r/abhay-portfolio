@@ -319,17 +319,17 @@ export const codingProfiles = [
 
 export const nowItems = [
   {
-    label: "01 / PROBLEM SOLVING",
+    label: "Problem solving",
     title: "Daily DSA consistency",
-    text: "Practicing algorithmic thinking, edge-case analysis, and clean code structure in Java and JavaScript.",
+    text: "Practicing algorithmic thinking, edge-case analysis, and clean code structure in C++ and Java.",
   },
   {
-    label: "02 / FULL-STACK",
+    label: "Full-stack",
     title: "Shipping practical builds",
-    text: "Turning prototype ideas into well-documented repositories with real screenshots, backend APIs, and deployments.",
+    text: "Turning project ideas into well-documented repositories with clean architecture and live deployments.",
   },
   {
-    label: "03 / BALANCE",
+    label: "Balance",
     title: "Campus life & perspective",
     text: "Keeping space for friends, family, and genuine curiosity outside the screen.",
   },

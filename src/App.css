@@ -83,7 +83,7 @@ body {
   min-width: 320px;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
@@ -1102,12 +1102,16 @@ html[data-theme="light"] .education-metric small {
 }
 .subject-card {
   padding: 20px 22px;
-  border-top: 2px solid var(--yellow);
   border-radius: var(--radius-inner);
   transition: border-color 0.2s;
 }
 .subject-card:hover {
-  border-color: rgba(243, 213, 92, 0.55);
+  border-color: var(--rule-strong);
+}
+.completed-coursework-text {
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  line-height: 1.7;
 }
 .subject-card-top {
   display: flex;
@@ -1145,8 +1149,69 @@ html[data-theme="light"] .subject-icon {
 }
 
 /* ============================================================
-   Skills Section
+   Skills Ledger (Human, scannable two-column layout)
    ============================================================ */
+.skills-ledger {
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.skills-ledger-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.skills-ledger-row:last-child {
+  border-bottom: 0;
+}
+.skills-ledger-category h3 {
+  font-size: 16.5px;
+  letter-spacing: -0.02em;
+  margin-bottom: 5px;
+}
+.skills-ledger-category p {
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.skills-ledger-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+.skills-ledger-entry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--rule);
+}
+.skills-ledger-entry strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.skills-ledger-entry span {
+  color: var(--ink-soft);
+  font: 500 11px "DM Mono", monospace;
+  white-space: nowrap;
+}
+@media (max-width: 820px) {
+  .skills-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+}
+@media (max-width: 560px) {
+  .skills-ledger-items {
+    grid-template-columns: 1fr;
+  }
+}
 .skills-legend {
   max-width: 1180px;
   margin: -18px auto 26px;
@@ -1527,13 +1592,29 @@ html[data-theme="light"] .project-number {
 }
 .project-problem-snippet {
   margin-top: 14px;
-  padding: 11px 14px;
-  border-left: 3px solid var(--yellow);
-  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
   background: var(--paper-soft);
   color: var(--ink-muted);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.62;
+}
+.project-tech-line {
+  margin-top: 14px;
+  color: var(--ink-muted);
+  font: 500 12px/1.65 "DM Mono", monospace;
+}
+.project-tech-line strong {
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+.project-status-text {
+  color: var(--mint);
+  font: 600 11px "DM Mono", monospace;
+}
+html[data-theme="light"] .project-status-text {
+  color: #265d42;
 }
 .project-problem-snippet strong {
   color: var(--ink);

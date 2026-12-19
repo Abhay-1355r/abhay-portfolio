@@ -84,10 +84,9 @@ const ICON_MAP = {
   binary: Binary,
 };
 
-function SectionTitle({ eyebrow, children, description }) {
+function SectionTitle({ children, description }) {
   return (
     <div className="section-title">
-      <p className="section-eyebrow">{eyebrow}</p>
       <h2>{children}</h2>
       {description && <p className="section-description">{description}</p>}
     </div>
@@ -210,13 +209,8 @@ function Hero() {
 function About() {
   return (
     <section className="content-section about-section" id="about">
-      <SectionTitle
-        eyebrow="ABOUT ME"
-        description="A computer science student driven by curiosity, clean fundamentals, and learning by building."
-      >
-        How I think about
-        <br />
-        solving problems.
+      <SectionTitle description="B.Tech Information Technology student at IIIT Allahabad, graduating in 2029.">
+        About me
       </SectionTitle>
 
       <div className="about-columns">
@@ -260,7 +254,6 @@ function About() {
         <div className="about-notes paper-card">
           {aboutPrinciples.map((item) => (
             <div className="note-row" key={item.number}>
-              <span className="note-number">{item.number}</span>
               <div>
                 <strong>{item.title}</strong>
                 <p>{item.text}</p>
@@ -297,45 +290,31 @@ function About() {
 function Projects({ onSelectProject }) {
   return (
     <section className="content-section projects-section paper-grid" id="projects">
-      <SectionTitle
-        eyebrow="PROJECTS"
-        description="Selected builds and active prototypes presented with honest scope, real stacks, and full problem-to-solution case studies."
-      >
-        Selected work.
+      <SectionTitle description="Personal software work with source code, architecture notes, and live deployment.">
+        Selected work
       </SectionTitle>
 
       <div className="projects-stack">
-        {projects.map((project, index) => (
-          <m.article
-            className="project-feature paper-card"
-            key={project.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ ...PAGE_SPRING, delay: index * 0.06 }}
-          >
+        {projects.map((project) => (
+          <article className="project-feature paper-card" key={project.id}>
             <ProjectVisual project={project} />
 
             <div className="project-content">
               <div className="project-meta-top">
-                <span className="project-number">
-                  {project.index} / {project.category}
-                </span>
-                <span className={`status-pill status-${project.statusTone}`}>{project.status}</span>
+                <span className="project-number">{project.category}</span>
+                <span className="project-status-text">{project.status}</span>
               </div>
 
               <h3>{project.title}</h3>
               <p>{project.tagline}</p>
 
-              <div className="project-problem-snippet">
+              <p className="project-problem-snippet">
                 <strong>Problem:</strong> {project.problem}
-              </div>
+              </p>
 
-              <div className="project-tech-list">
-                {project.technologies.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
+              <p className="project-tech-line">
+                <strong>Stack:</strong> {project.technologies.join(" · ")}
+              </p>
 
               <div className="project-actions-row">
                 <m.button
@@ -369,7 +348,7 @@ function Projects({ onSelectProject }) {
                 )}
               </div>
             </div>
-          </m.article>
+          </article>
         ))}
       </div>
 
@@ -384,11 +363,8 @@ function Projects({ onSelectProject }) {
 function Education() {
   return (
     <section className="content-section subjects-section" id="education">
-      <SectionTitle
-        eyebrow="EDUCATION"
-        description={`${educationRecord.program} · IIIT Allahabad (${profile.duration})`}
-      >
-        Academic foundations.
+      <SectionTitle description={`${educationRecord.program} · IIIT Allahabad (${profile.duration})`}>
+        Education
       </SectionTitle>
 
       <div className="education-summary paper-card">
@@ -425,37 +401,25 @@ function Education() {
         </div>
 
         <div className="completed-coursework-bar">
-          <span className="subject-kind">COMPLETED COURSEWORK</span>
-          <div className="coursework-chip-list">
-            {educationRecord.completedCoursework.map((course) => (
-              <span key={course} className="coursework-chip">
-                {course}
-              </span>
-            ))}
-          </div>
+          <span className="subject-kind">Completed coursework</span>
+          <p className="completed-coursework-text">
+            {educationRecord.completedCoursework.join(" · ")}
+          </p>
         </div>
       </div>
 
       <div className="course-group current-course-group">
         <div className="course-group-heading">
-          <h3>Current Semester 4 Coursework</h3>
+          <h3>Semester 4 coursework</h3>
           <p>In progress at IIIT Allahabad</p>
         </div>
         <div className="subject-grid">
-          {educationRecord.currentCoursework.map((course, i) => (
-            <m.article
-              className="subject-card paper-card"
-              key={course.name}
-              whileHover={{ y: -4 }}
-              transition={UI_SPRING}
-            >
-              <div className="subject-card-top">
-                <span className="subject-kind">{course.semester}</span>
-                <span className="subject-index">{String(i + 1).padStart(2, "0")}</span>
-              </div>
+          {educationRecord.currentCoursework.map((course) => (
+            <article className="subject-card paper-card" key={course.name}>
+              <span className="subject-kind">{course.semester}</span>
               <h3>{course.name}</h3>
               <p>{course.summary}</p>
-            </m.article>
+            </article>
           ))}
         </div>
       </div>
@@ -463,62 +427,30 @@ function Education() {
   );
 }
 
-function getLevelClass(level) {
-  const normalized = level.toLowerCase();
-  if (normalized.includes("learning") || normalized.includes("in progress")) return "level-learning";
-  if (normalized.includes("intermediate") || normalized.includes("project")) return "level-mid";
-  return "level-base";
-}
-
 function Skills() {
   return (
     <section className="content-section skills-section paper-grid" id="skills">
-      <SectionTitle
-        eyebrow="TECHNICAL SKILLS"
-        description="Grouped honestly by category and current comfort level—no inflated expert ratings or made-up percentages."
-      >
-        Tools &amp; fundamentals.
+      <SectionTitle description="Languages, frameworks, and computer science fundamentals grouped by experience level.">
+        Technical skills
       </SectionTitle>
 
-      <div className="skills-legend" aria-label="Skill level legend">
-        <span className="skill-badge level-mid">Intermediate / Project use</span>
-        <span className="skill-badge level-base">Coursework / Foundations</span>
-        <span className="skill-badge level-learning">Learning / In progress</span>
-      </div>
-
-      <div className="skills-grid">
-        {skillCategories.map((group, i) => {
-          const Icon = ICON_MAP[group.icon] || Code2;
-          return (
-            <m.article
-              className="skill-card paper-card"
-              key={group.id}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ ...PAGE_SPRING, delay: i * 0.04 }}
-            >
-              <div className="skill-card-heading">
-                <span className="skill-icon">
-                  <Icon size={18} aria-hidden="true" />
-                </span>
-                <span className="skill-index">{group.index}</span>
-              </div>
-              <p className="skill-cat-label">{group.category}</p>
-              <p className="skill-cat-summary">{group.summary}</p>
-              <ul className="skill-items-list">
-                {group.skills.map((skill) => (
-                  <li key={skill.name}>
-                    <span className="skill-item-name">{skill.name}</span>
-                    <span className={`skill-badge ${getLevelClass(skill.level)}`}>
-                      {skill.level}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </m.article>
-          );
-        })}
+      <div className="skills-ledger paper-card">
+        {skillCategories.map((group) => (
+          <div className="skills-ledger-row" key={group.id}>
+            <div className="skills-ledger-category">
+              <h3>{group.category}</h3>
+              <p>{group.summary}</p>
+            </div>
+            <div className="skills-ledger-items">
+              {group.skills.map((skill) => (
+                <div className="skills-ledger-entry" key={skill.name}>
+                  <strong>{skill.name}</strong>
+                  <span>{skill.level}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -529,11 +461,8 @@ function Experience() {
 
   return (
     <section className="content-section experience-section" id="experience">
-      <SectionTitle
-        eyebrow="MILESTONES & PROFILES"
-        description="Verified academic achievements, competitive programming profiles, and engineering work."
-      >
-        Achievements &amp; coding profiles.
+      <SectionTitle description="Verified academic results and competitive programming profiles.">
+        Achievements &amp; coding profiles
       </SectionTitle>
 
       <div className="experience-subsection">
@@ -617,13 +546,8 @@ function Experience() {
 function Journey() {
   return (
     <section className="content-section journey-section paper-grid" id="journey">
-      <SectionTitle
-        eyebrow="ACADEMIC JOURNEY & FOCUS"
-        description="Semester-by-semester progression at IIIT Allahabad, plus what I’m prioritizing right now."
-      >
-        Still learning.
-        <br />
-        Still building.
+      <SectionTitle description="Semester-by-semester progression at IIIT Allahabad and current priorities.">
+        Academic journey
       </SectionTitle>
       <div className="timeline">
         {journeyTimeline.map((entry) => (
@@ -674,11 +598,8 @@ function LifeGallery({ onOpenPhoto }) {
 
   return (
     <section className="content-section life-section paper-grid" id="life">
-      <SectionTitle
-        eyebrow="PERSONAL LIFE & GALLERY"
-        description="Between lectures, code, and problem sets—a few candid frames worth keeping. Click any photo to view larger."
-      >
-        Life, in little frames.
+      <SectionTitle description="A few candid moments outside coursework and code. Click any photo to view larger.">
+        Personal gallery
       </SectionTitle>
 
       <div className="life-gallery">
@@ -714,7 +635,6 @@ function LifeGallery({ onOpenPhoto }) {
             <div className="life-caption">
               <span className="life-card-label">{moment.label}</span>
               <span className="life-card-note">{moment.note}</span>
-              <span className="life-card-number">0{index + 1}</span>
             </div>
           </m.button>
         ))}

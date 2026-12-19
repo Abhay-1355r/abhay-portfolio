@@ -152,10 +152,9 @@ export default function ContactSection() {
   return (
     <section className="content-section contact-section" id="contact">
       <div className="section-title">
-        <p className="section-eyebrow">LET’S CONNECT</p>
-        <h2>Open to internships, projects &amp; conversations.</h2>
+        <h2>Contact</h2>
         <p className="section-description">
-          Reach out about software engineering opportunities, collaborative builds, or computer
+          Reach out about software engineering internships, collaborative builds, or computer
           science discussions.
         </p>
       </div>
