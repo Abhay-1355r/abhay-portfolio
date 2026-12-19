@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local photo backup (originals & unused gallery)
+assets-backup/
+
+# Environment & local files
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log
