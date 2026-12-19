@@ -117,8 +117,7 @@ export default function ResumeSection() {
             </li>
             <li>
               <strong>Relevant Coursework:</strong> Data Structures & Algorithms, OOP, Operating
-              Systems, Software Engineering, Computer Networks (in progress), DBMS (in progress),
-              Design & Analysis of Algorithms (in progress).
+              Systems, Software Engineering
             </li>
           </ul>
         </div>
