@@ -93,6 +93,7 @@ export default function ContactSection() {
     const validationErrors = validateForm(values);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      setLastFormattedMessage("");
       setStatus({
         type: "error",
         text: "Please fix the highlighted fields before submitting.",
