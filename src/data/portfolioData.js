@@ -336,9 +336,11 @@ export const nowItems = [
   },
 ];
 
+const BASE = import.meta.env.BASE_URL;
+
 export const galleryMoments = [
   {
-    src: "/images/portfolio/beyond-code.jpg",
+    src: `${BASE}images/portfolio/beyond-code.jpg`,
     width: 733,
     height: 900,
     alt: "Abhay spending an evening with a friend at a cafe",
@@ -348,7 +350,7 @@ export const galleryMoments = [
     objectPosition: "center 40%",
   },
   {
-    src: "/images/portfolio/college-friends.jpg",
+    src: `${BASE}images/portfolio/college-friends.jpg`,
     width: 900,
     height: 675,
     alt: "Abhay with college classmates after a day on campus",
@@ -358,7 +360,7 @@ export const galleryMoments = [
     objectPosition: "center 42%",
   },
   {
-    src: "/images/portfolio/journey-memory.jpg",
+    src: `${BASE}images/portfolio/journey-memory.jpg`,
     width: 762,
     height: 900,
     alt: "Abhay sharing a car ride with his mother",
@@ -368,7 +370,7 @@ export const galleryMoments = [
     objectPosition: "center 38%",
   },
   {
-    src: "/images/portfolio/family-smile.jpg",
+    src: `${BASE}images/portfolio/family-smile.jpg`,
     width: 900,
     height: 675,
     alt: "Abhay smiling with his parents during a car ride",

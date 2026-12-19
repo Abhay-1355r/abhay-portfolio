@@ -179,7 +179,7 @@ function Hero() {
           <div className="portrait-frame">
             <img
               className="portrait-photo"
-              src="/images/portfolio/hero-portrait.jpg"
+              src={`${import.meta.env.BASE_URL}images/portfolio/hero-portrait.jpg`}
               alt="Abhay Pratap Singh smiling in a relaxed portrait"
               width="752"
               height="960"
@@ -221,7 +221,7 @@ function About() {
       <div className="about-columns">
         <figure className="about-photo paper-card">
           <img
-            src="/images/portfolio/about-portrait.jpg"
+            src={`${import.meta.env.BASE_URL}images/portfolio/about-portrait.jpg`}
             alt="Abhay Pratap Singh standing beside a college event poster"
             width="675"
             height="900"
@@ -271,7 +271,7 @@ function About() {
 
       <div className="desk-note paper-card">
         <img
-          src="/images/portfolio/desk.jpg"
+          src={`${import.meta.env.BASE_URL}images/portfolio/desk.jpg`}
           alt="Abhay studying at his desk with a notebook and keyboard"
           width="290"
           height="420"
