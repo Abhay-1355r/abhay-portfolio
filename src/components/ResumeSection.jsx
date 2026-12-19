@@ -1,6 +1,6 @@
 import React from "react";
 import { m } from "framer-motion";
-import { Download, Printer, FileText, Info } from "lucide-react";
+import { Download, Printer, Info } from "lucide-react";
 
 const TAP_SPRING = { type: "spring", duration: 0.22, bounce: 0 };
 import {
@@ -179,13 +179,6 @@ export default function ResumeSection() {
                     </a>
                   </React.Fragment>
                 ))}
-            </li>
-            <li className="resume-editable-line">
-              <FileText size={13} aria-hidden="true" />
-              <em>
-                [Editable: Add verified internships, hackathon results, or campus leadership roles
-                in <code>src/data/portfolioData.js</code>.]
-              </em>
             </li>
           </ul>
         </div>
