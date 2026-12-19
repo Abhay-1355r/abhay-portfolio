@@ -8,6 +8,19 @@
  * - experiencePlaceholders: replace with verified internships, hackathons, or roles
  */
 
+const ENV = typeof import.meta !== "undefined" && import.meta.env ? import.meta.env : {};
+const BASE = ENV.BASE_URL || "/";
+
+export function isValidHttpUrl(value) {
+  if (!value || typeof value !== "string") return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 export const profile = {
   name: "Abhay Pratap Singh",
   shortMark: "AS",
@@ -24,10 +37,10 @@ export const profile = {
   email: "abhaysingh1355r@gmail.com",
   collegeEmail: "iit2025109@iiita.ac.in",
   phone: "+91 8175995867",
-  // TODO: Drop your PDF at public/resume.pdf and set this to "/resume.pdf".
-  resumePdfUrl: null,
-  // TODO: Optional Formspree or backend endpoint URL to deliver contact form messages directly.
-  contactFormEndpoint: null,
+  // Drop your PDF at public/resume.pdf; ResumeSection auto-detects it at runtime.
+  resumePdfUrl: `${BASE}resume.pdf`,
+  // Set VITE_CONTACT_FORM_ENDPOINT in .env / hosting dashboard for direct form delivery.
+  contactFormEndpoint: ENV.VITE_CONTACT_FORM_ENDPOINT?.trim() || null,
   heroTags: [
     { label: "Software engineering", tone: "yellow" },
     { label: "Problem solving", tone: "mint" },
@@ -200,17 +213,22 @@ export const projects = [
     features: [
       "Sticky navigation with active-section tracking, dropdown menu, mobile drawer, and keyboard Escape support",
       "Dual dark/light theme toggle persisted with localStorage and synchronized meta theme-color",
-      "Detailed project showcase with interactive modal case studies and accessible gallery lightbox",
-      "Validated contact form with inline errors and copy-to-clipboard message fallback",
+      "Detailed project showcase with interactive modal case studies and swipeable gallery lightbox",
+      "Validated contact form with configurable VITE_CONTACT_FORM_ENDPOINT and mailto/clipboard fallbacks",
       "Built-in ATS-friendly one-page resume view with dedicated @media print styles",
     ],
+    architecture:
+      "Modular React 19 + Vite architecture separating centralized verified data (portfolioData.js) from UI components (Navbar, ProjectModal, Lightbox, ResumeSection, ContactSection), powered by Framer Motion (LazyMotion domMax) and CSS custom properties for dark/light theming.",
+    challenges:
+      "Balancing a personal scrapbook aesthetic with recruiter readability and fluid touch interactions—solved by unifying card/photo motion under shared Framer Motion variants, building a Pointer Events swipe/dismiss Lightbox with velocity projection, and keeping all asset paths base-aware.",
     contribution:
       "Sole developer — implemented layout structure, responsive CSS system, theme tokens, Framer Motion interactions, accessibility attributes, content architecture, and Vite production build setup.",
+    screenshots: [],
     repoUrl: "https://github.com/Abhay-1355r/abhay-portfolio",
     repoLabel: "View Repository",
     fallbackGithub: "https://github.com/Abhay-1355r",
-    liveUrl: "#home",
-    liveLabel: "Current site",
+    liveUrl: "https://abhay-portfolio-two-indol.vercel.app/",
+    liveLabel: "Live site",
     isSelf: true,
   },
 ];
@@ -240,29 +258,11 @@ export const verifiedAchievements = [
 ];
 
 /**
- * Editable slots for unverified / future experience, hackathons, and campus roles.
- * Replace entries here only with verified information.
+ * Verified experiences, hackathons, and campus activities.
+ * Add entries only when verified:
+ * { id, type, role, organization, period, summary, highlights: string[] }
  */
-export const experiencePlaceholders = [
-  {
-    type: "INTERNSHIP / EXPERIENCE",
-    title: "Software Engineering Internship",
-    status: "Open slot · Editable",
-    note: "No internships listed yet. Add verified industry, research, or open-source roles in src/data/portfolioData.js when completed.",
-  },
-  {
-    type: "HACKATHONS & COMPETITIONS",
-    title: "Hackathons & Coding Contests",
-    status: "Open slot · Editable",
-    note: "Add verified hackathon participations, competitive programming handles, rankings, or team builds here.",
-  },
-  {
-    type: "TEAMWORK & CAMPUS ACTIVITIES",
-    title: "Clubs, Events & Collaboration",
-    status: "Open slot · Editable",
-    note: "Add verified student societies, volunteer work, or collaborative academic team highlights here.",
-  },
-];
+export const experiences = [];
 
 export const journeyTimeline = [
   {
@@ -334,8 +334,6 @@ export const nowItems = [
     text: "Keeping space for friends, family, and genuine curiosity outside the screen.",
   },
 ];
-
-const BASE = import.meta.env.BASE_URL;
 
 export const galleryMoments = [
   {

@@ -7,7 +7,17 @@ import {
   animate,
   useReducedMotion,
 } from "framer-motion";
-import { X, Github, ExternalLink, CheckCircle2, Info, Layers, Wrench } from "lucide-react";
+import {
+  X,
+  Github,
+  ExternalLink,
+  CheckCircle2,
+  Info,
+  Layers,
+  Wrench,
+  Cpu,
+  AlertTriangle,
+} from "lucide-react";
 import { useModalFocusTrap } from "./useModalFocusTrap";
 
 const TAP_SPRING = { type: "spring", duration: 0.22, bounce: 0 };
@@ -244,6 +254,43 @@ export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
                 </h4>
                 <p className="case-contribution-note">{project.contribution}</p>
               </section>
+
+              {project.architecture && (
+                <section className="case-block">
+                  <h4>
+                    <Cpu size={15} /> Architecture &amp; Technical Implementation
+                  </h4>
+                  <p>{project.architecture}</p>
+                </section>
+              )}
+
+              {project.challenges && (
+                <section className="case-block">
+                  <h4>
+                    <AlertTriangle size={15} /> Challenges &amp; Solutions
+                  </h4>
+                  <p>{project.challenges}</p>
+                </section>
+              )}
+
+              {project.screenshots && project.screenshots.length > 0 && (
+                <section className="case-block">
+                  <h4>Screenshots</h4>
+                  <div className="case-screenshots-grid">
+                    {project.screenshots.map((shot) => (
+                      <figure key={shot.src} className="case-screenshot-item">
+                        <img
+                          src={shot.src}
+                          alt={shot.alt || `${project.title} preview`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        {shot.caption && <figcaption>{shot.caption}</figcaption>}
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               <section className="case-block">
                 <h4>Technologies Used</h4>

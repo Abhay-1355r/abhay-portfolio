@@ -22,7 +22,7 @@ import {
   Terminal,
 } from "lucide-react";
 import Navbar from "./components/Navbar";
-import { PortfolioPreview } from "./components/ProjectVisuals";
+import { ProjectVisual } from "./components/ProjectVisuals";
 import ProjectModal from "./components/ProjectModal";
 import Lightbox from "./components/Lightbox";
 import ResumeSection from "./components/ResumeSection";
@@ -34,8 +34,9 @@ import {
   skillCategories,
   projects,
   verifiedAchievements,
-  experiencePlaceholders,
+  experiences,
   codingProfiles,
+  isValidHttpUrl,
   journeyTimeline,
   nowItems,
   galleryMoments,
@@ -313,7 +314,7 @@ function Projects({ onSelectProject }) {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ ...PAGE_SPRING, delay: index * 0.06 }}
           >
-            <PortfolioPreview />
+            <ProjectVisual project={project} />
 
             <div className="project-content">
               <div className="project-meta-top">
@@ -530,13 +531,15 @@ function Skills() {
 }
 
 function Experience() {
+  const validProfiles = codingProfiles.filter((item) => isValidHttpUrl(item.url));
+
   return (
     <section className="content-section experience-section" id="experience">
       <SectionTitle
-        eyebrow="EXPERIENCE & ACHIEVEMENTS"
-        description="Verified academic milestones alongside clearly marked open slots for upcoming internships, hackathons, and coding profiles."
+        eyebrow="MILESTONES & PROFILES"
+        description="Verified academic achievements, competitive programming profiles, and engineering work."
       >
-        Milestones &amp; growth.
+        Achievements &amp; coding profiles.
       </SectionTitle>
 
       <div className="experience-subsection">
@@ -558,60 +561,61 @@ function Experience() {
         </div>
       </div>
 
-      <div className="experience-subsection">
-        <div className="subsection-header">
-          <Terminal size={18} aria-hidden="true" />
-          <h3>Problem Solving Profiles</h3>
-          <span className="subsection-note">Optional editable links</span>
-        </div>
-        <div className="coding-profiles-grid">
-          {codingProfiles.map((item) =>
-            item.url ? (
-              <a
+      {validProfiles.length > 0 && (
+        <div className="experience-subsection">
+          <div className="subsection-header">
+            <Terminal size={18} aria-hidden="true" />
+            <h3>Problem Solving Profiles</h3>
+          </div>
+          <div className="coding-profiles-grid">
+            {validProfiles.map((item) => (
+              <m.a
                 key={item.platform}
                 href={item.url}
                 target="_blank"
                 rel="noreferrer"
                 className="coding-profile-card paper-card"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={TAP_SPRING}
               >
-                <div>
-                  <strong>{item.platform}</strong>
-                  <small>{item.handle || item.url}</small>
+                <div className="coding-profile-main">
+                  <span className="coding-profile-icon" aria-hidden="true">
+                    <Code2 size={17} />
+                  </span>
+                  <div>
+                    <strong>{item.platform}</strong>
+                    <small>{item.handle || item.url}</small>
+                  </div>
                 </div>
                 <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            ) : (
-              <div key={item.platform} className="coding-profile-card coding-profile-placeholder">
-                <div>
-                  <strong>{item.platform}</strong>
-                  <small>{item.note}</small>
-                </div>
-                <span className="status-pill status-yellow">Editable</span>
-              </div>
-            )
-          )}
+              </m.a>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
-      <div className="experience-subsection">
-        <div className="subsection-header">
-          <Briefcase size={18} aria-hidden="true" />
-          <h3>Technical Activities, Hackathons &amp; Teamwork</h3>
-          <span className="subsection-note">Editable placeholders</span>
+      {experiences.length > 0 && (
+        <div className="experience-subsection">
+          <div className="subsection-header">
+            <Briefcase size={18} aria-hidden="true" />
+            <h3>Experience &amp; Hackathons</h3>
+          </div>
+          <div className="achievements-grid">
+            {experiences.map((item) => (
+              <article className="achievement-card paper-card" key={item.id || item.role}>
+                <div className="achievement-top">
+                  <span className="subject-kind">{item.type}</span>
+                  <span className="resume-date">{item.period}</span>
+                </div>
+                <h4>{item.role}</h4>
+                <p className="experience-org">{item.organization}</p>
+                <p>{item.summary}</p>
+              </article>
+            ))}
+          </div>
         </div>
-        <div className="placeholders-grid">
-          {experiencePlaceholders.map((slot) => (
-            <article className="placeholder-slot-card" key={slot.title}>
-              <div className="achievement-top">
-                <span className="subject-kind">{slot.type}</span>
-                <span className="status-pill status-yellow">{slot.status}</span>
-              </div>
-              <h4>{slot.title}</h4>
-              <p>{slot.note}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+      )}
     </section>
   );
 }

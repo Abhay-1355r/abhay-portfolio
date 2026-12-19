@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { m } from "framer-motion";
 import {
   Github,
@@ -59,6 +59,8 @@ export default function ContactSection() {
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
   const [lastFormattedMessage, setLastFormattedMessage] = useState("");
+  const submittingRef = useRef(false);
+  const hasEndpoint = Boolean(profile.contactFormEndpoint);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -86,6 +88,8 @@ export default function ContactSection() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (submittingRef.current) return;
+
     const validationErrors = validateForm(values);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -105,7 +109,8 @@ export default function ContactSection() {
     ].join("\n");
     setLastFormattedMessage(formatted);
 
-    if (profile.contactFormEndpoint) {
+    if (hasEndpoint) {
+      submittingRef.current = true;
       setSubmitting(true);
       try {
         const res = await fetch(profile.contactFormEndpoint, {
@@ -118,27 +123,28 @@ export default function ContactSection() {
             message: values.message.trim(),
           }),
         });
-        if (!res.ok) throw new Error("Failed to send message");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         setValues(INITIAL_FORM);
         setStatus({
           type: "success",
-          text: "Your message has been sent. Thank you for reaching out!",
+          text: "Your message has been delivered. Thank you for reaching out!",
         });
       } catch {
         setStatus({
           type: "error",
-          text: "Message delivery failed right now. Please reach out via LinkedIn or copy your message below.",
+          text: "Message delivery failed right now. Please open your email app or copy your message below.",
         });
       } finally {
+        submittingRef.current = false;
         setSubmitting(false);
       }
       return;
     }
 
-    // No backend endpoint configured yet: provide validated mailto + copy fallback.
+    // No backend endpoint configured: never fake delivery; guide user to mailto or copy.
     setStatus({
       type: "ready",
-      text: `Your message is validated and ready! Open your email app to send directly to ${profile.email}, or copy the formatted message below.`,
+      text: `Message validated! No backend form endpoint is configured—click "Open in Email App" to send to ${profile.email}, or copy the message below.`,
     });
   };
 
@@ -245,8 +251,12 @@ export default function ContactSection() {
 
         <form className="contact-form paper-card" onSubmit={handleSubmit} noValidate>
           <div className="form-heading">
-            <h3>Send a message</h3>
-            <p>All fields required. Validated client-side.</p>
+            <h3>{hasEndpoint ? "Send a message" : "Compose a message"}</h3>
+            <p>
+              {hasEndpoint
+                ? "All fields required. Validated client-side before sending."
+                : "Validated client-side. Prepares a pre-filled email or copyable message."}
+            </p>
           </div>
 
           <div className="form-row-two">
@@ -342,7 +352,7 @@ export default function ContactSection() {
               disabled={submitting}
             >
               <Send size={15} />
-              {submitting ? "Sending..." : "Send message"}
+              {submitting ? "Sending..." : hasEndpoint ? "Send message" : "Prepare email"}
             </m.button>
             {(status.type === "ready" || status.type === "error") && lastFormattedMessage && (
               <>

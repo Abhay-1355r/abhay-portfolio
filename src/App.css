@@ -1614,7 +1614,29 @@ html[data-theme="light"] .coding-profile-card {
   background: var(--paper-soft);
   color: var(--ink-muted);
 }
-.coding-profile-card > div {
+.coding-profile-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.coding-profile-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(243, 213, 92, 0.25);
+  border-radius: var(--radius-small);
+  background: rgba(243, 213, 92, 0.08);
+  color: var(--yellow);
+}
+html[data-theme="light"] .coding-profile-icon {
+  color: #715507;
+  border-color: rgba(129, 98, 15, 0.22);
+  background: rgba(237, 207, 84, 0.16);
+}
+.coding-profile-main > div {
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -1625,6 +1647,39 @@ html[data-theme="light"] .coding-profile-card {
   font-size: 14px;
 }
 .coding-profile-card small {
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.experience-org {
+  color: var(--ink) !important;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.project-art-screenshot {
+  padding: 18px;
+}
+.project-art-screenshot img {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--rule);
+}
+.case-screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.case-screenshot-item img {
+  width: 100%;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--rule);
+  display: block;
+}
+.case-screenshot-item figcaption {
+  margin-top: 6px;
   color: var(--ink-muted);
   font-size: 11.5px;
 }
@@ -2838,6 +2893,12 @@ html[data-theme="light"] .case-feature-list svg {
     border: 0 !important;
     background: #fff !important;
   }
+  .resume-header,
+  .resume-block,
+  .resume-project-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   .resume-sheet {
     max-width: none !important;
     padding: 0 !important;
@@ -2846,8 +2907,5 @@ html[data-theme="light"] .case-feature-list svg {
     box-shadow: none !important;
     background: #fff !important;
     color: #000 !important;
-  }
-  .resume-editable-line {
-    display: none !important;
   }
 }
