@@ -111,8 +111,9 @@ export const skillCategories = [
     icon: "code",
     summary: "Languages used across coursework, problem solving, and projects.",
     skills: [
-      { name: "Java", level: "Coursework & DSA" },
-      { name: "JavaScript", level: "Intermediate" },
+      { name: "C", level: "Coursework" },
+      { name: "C++", level: "Coursework & DSA" },
+      { name: "Java", level: "Coursework" },
       { name: "Python", level: "Foundations" },
     ],
   },
@@ -157,13 +158,11 @@ export const skillCategories = [
     index: "05",
     category: "Core Computer Science",
     icon: "book",
-    summary: "Academic foundations completed or in progress at IIIT Allahabad.",
+    summary: "Core computer science foundations completed at IIIT Allahabad.",
     skills: [
       { name: "Data Structures & Algorithms", level: "Coursework" },
       { name: "Object-Oriented Programming", level: "Coursework" },
       { name: "Operating Systems", level: "Coursework" },
-      { name: "Computer Networks", level: "In progress" },
-      { name: "Database Management Systems", level: "In progress" },
     ],
   },
   {
