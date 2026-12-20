@@ -62,11 +62,11 @@ export default function ResumeSection() {
             </span>
             <span>
               <a href={profile.github} target="_blank" rel="noreferrer">
-                github.com/Abhay-1355r
+                {profile.github.replace(/^https?:\/\//, "")}
               </a>
               {" · "}
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                linkedin.com/in/abhay-pratap-singh-265a31244
+                {profile.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
               </a>
             </span>
           </div>

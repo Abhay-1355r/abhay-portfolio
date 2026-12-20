@@ -27,8 +27,10 @@ import ProjectModal from "./components/ProjectModal";
 import Lightbox from "./components/Lightbox";
 import ResumeSection from "./components/ResumeSection";
 import ContactSection from "./components/ContactSection";
+import GithubRepos from "./components/GithubRepos";
 import NotFound from "./components/NotFound";
 import {
+  sectionConfig,
   profile,
   aboutPrinciples,
   educationRecord,
@@ -36,6 +38,7 @@ import {
   projects,
   verifiedAchievements,
   experiences,
+  certifications,
   codingProfiles,
   isValidHttpUrl,
   journeyTimeline,
@@ -353,10 +356,7 @@ function Projects({ onSelectProject }) {
         ))}
       </div>
 
-      <p className="project-footnote handwritten">
-        Dedicated repo links &amp; deployed demos will be added as each build is ready to publish.{" "}
-        <span>✦</span>
-      </p>
+      <GithubRepos />
     </section>
   );
 }
@@ -519,11 +519,11 @@ function Experience() {
         </div>
       )}
 
-      {experiences.length > 0 && (
+      {sectionConfig.showExperiences && experiences.length > 0 && (
         <div className="experience-subsection">
           <div className="subsection-header">
             <Briefcase size={18} aria-hidden="true" />
-            <h3>Experience &amp; Hackathons</h3>
+            <h3>Work Experience</h3>
           </div>
           <div className="achievements-grid">
             {experiences.map((item) => (
@@ -535,6 +535,31 @@ function Experience() {
                 <h4>{item.role}</h4>
                 <p className="experience-org">{item.organization}</p>
                 <p>{item.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {sectionConfig.showCertifications && certifications.length > 0 && (
+        <div className="experience-subsection">
+          <div className="subsection-header">
+            <Award size={18} aria-hidden="true" />
+            <h3>Certifications</h3>
+          </div>
+          <div className="achievements-grid">
+            {certifications.map((cert) => (
+              <article className="achievement-card paper-card" key={cert.id || cert.title}>
+                <div className="achievement-top">
+                  <span className="subject-kind">{cert.issuer}</span>
+                  <span className="resume-date">{cert.date}</span>
+                </div>
+                <h4>{cert.title}</h4>
+                {isValidHttpUrl(cert.credentialUrl) && (
+                  <a href={cert.credentialUrl} target="_blank" rel="noreferrer" className="text-arrow">
+                    View credential <ArrowUpRight size={14} />
+                  </a>
+                )}
               </article>
             ))}
           </div>

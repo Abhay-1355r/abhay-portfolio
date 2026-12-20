@@ -4,12 +4,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  sectionConfig,
   profile,
   educationRecord,
   skillCategories,
   projects,
   verifiedAchievements,
   experiences,
+  certifications,
   codingProfiles,
   galleryMoments,
   isValidHttpUrl,
@@ -50,9 +52,12 @@ test("projects have required case study fields and valid links", () => {
   }
 });
 
-test("experiences contain no placeholder strings", () => {
+test("experiences and certifications contain no placeholder strings", () => {
+  assert.ok(sectionConfig && typeof sectionConfig.showGithubRepos === "boolean");
+  assert.ok(profile.githubUsername && profile.githubUsername.length > 0);
   assert.ok(Array.isArray(experiences));
-  const serialized = JSON.stringify(experiences).toLowerCase();
+  assert.ok(Array.isArray(certifications));
+  const serialized = JSON.stringify({ experiences, certifications }).toLowerCase();
   assert.ok(!serialized.includes("placeholder"));
   assert.ok(!serialized.includes("open slot"));
 });

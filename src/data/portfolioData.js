@@ -16,6 +16,20 @@ export function isValidHttpUrl(value) {
   }
 }
 
+export const sectionConfig = {
+  showProjects: true,
+  showGithubRepos: true,
+  showEducation: true,
+  showSkills: true,
+  showAchievements: true,
+  showExperiences: true,
+  showCertifications: true,
+  showJourney: true,
+  showResume: true,
+  showGallery: true,
+  showContact: true,
+};
+
 export const profile = {
   name: "Abhay Pratap Singh",
   shortMark: "AS",
@@ -27,6 +41,7 @@ export const profile = {
   headline: "Aspiring Software Engineer | Problem Solver | Full-Stack Developer",
   intro:
     "I’m a B.Tech Information Technology student at IIIT Allahabad focused on building strong computer science fundamentals, sharpening problem-solving skills, and turning practical ideas into clean, reliable software.",
+  githubUsername: "Abhay-1355r",
   github: "https://github.com/Abhay-1355r",
   linkedin: "https://www.linkedin.com/in/abhay-pratap-singh-265a31244/",
   email: "abhaysingh1355r@gmail.com",
@@ -256,6 +271,13 @@ export const verifiedAchievements = [
  * { id, type, role, organization, period, summary, highlights: string[] }
  */
 export const experiences = [];
+
+/**
+ * Verified certifications.
+ * Add entries only when verified:
+ * { id, title, issuer, date, credentialUrl }
+ */
+export const certifications = [];
 
 export const journeyTimeline = [
   {
