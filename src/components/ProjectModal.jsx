@@ -17,7 +17,9 @@ import {
   Wrench,
   Cpu,
   AlertTriangle,
+  Image as ImageIcon,
 } from "lucide-react";
+import { ProjectVisual } from "./ProjectVisuals";
 import { useModalFocusTrap } from "./useModalFocusTrap";
 
 const TAP_SPRING = { type: "spring", duration: 0.22, bounce: 0 };
@@ -29,6 +31,7 @@ function rubberBand(distance, max = 72) {
 
 export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
   const panelRef = useRef(null);
+  const bodyRef = useRef(null);
   const closeButtonRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -54,6 +57,8 @@ export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
     if (!project) {
       yAnimRef.current?.stop();
       y.set(0);
+    } else if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
     }
   }, [project, y]);
 
@@ -75,11 +80,13 @@ export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
     return dt > 0.004 ? (last.y - first.y) / dt : 0;
   };
 
+  const isBodyAtTop = () => !bodyRef.current || bodyRef.current.scrollTop <= 2;
+
   const handlePointerDown = (event) => {
     if (shouldReduceMotion || !project) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     if (event.target.closest("button, a, input, textarea")) return;
-    if (panelRef.current && panelRef.current.scrollTop > 2) return;
+    if (!isBodyAtTop() && !event.target.closest(".modal-header")) return;
 
     yAnimRef.current?.stop();
     const now = performance.now();
@@ -106,7 +113,11 @@ export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
 
     if (!state.engaged) {
       if (Math.abs(dy) < 10 && Math.abs(dx) < 10) return;
-      if (Math.abs(dx) > Math.abs(dy) || (panelRef.current && panelRef.current.scrollTop > 2)) {
+      if (Math.abs(dx) > Math.abs(dy) || (dy < 0 && !isBodyAtTop())) {
+        state.active = false;
+        return;
+      }
+      if (!isBodyAtTop() && !event.target.closest(".modal-header")) {
         state.active = false;
         return;
       }
@@ -151,6 +162,8 @@ export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
       yAnimRef.current = animate(y, 0, { ...MODAL_SPRING, velocity: vy });
     }
   };
+
+  const hasScreenshots = Boolean(project?.screenshots && project.screenshots.length > 0);
 
   return (
     <AnimatePresence>
@@ -198,16 +211,15 @@ export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
             onPointerCancel={handlePointerUpOrCancel}
           >
             <div className="modal-header">
-              <div>
+              <div className="modal-header-copy">
                 <div className="modal-meta-row">
-                  <span className="project-number">
-                    {project.index} / {project.category}
-                  </span>
+                  <span className="project-number">{project.category}</span>
                   <span className={`status-pill status-${project.statusTone}`}>
                     {project.status}
                   </span>
                 </div>
                 <h3 id="project-modal-title">{project.title}</h3>
+                <p className="modal-tagline">{project.tagline}</p>
               </div>
               <m.button
                 ref={closeButtonRef}
@@ -222,60 +234,9 @@ export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
               </m.button>
             </div>
 
-            <div className="modal-body">
-              <div className="case-study-grid">
-                <section className="case-block">
-                  <h4>Problem Statement</h4>
-                  <p>{project.problem}</p>
-                </section>
-                <section className="case-block">
-                  <h4>Proposed Solution</h4>
-                  <p>{project.solution}</p>
-                </section>
-              </div>
-
-              <section className="case-block">
-                <h4>
-                  <Layers size={15} /> Key Features
-                </h4>
-                <ul className="case-feature-list">
-                  {project.features.map((feature) => (
-                    <li key={feature}>
-                      <CheckCircle2 size={15} aria-hidden="true" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="case-block">
-                <h4>
-                  <Wrench size={15} /> My Contribution
-                </h4>
-                <p className="case-contribution-note">{project.contribution}</p>
-              </section>
-
-              {project.architecture && (
-                <section className="case-block">
-                  <h4>
-                    <Cpu size={15} /> Architecture &amp; Technical Implementation
-                  </h4>
-                  <p>{project.architecture}</p>
-                </section>
-              )}
-
-              {project.challenges && (
-                <section className="case-block">
-                  <h4>
-                    <AlertTriangle size={15} /> Challenges &amp; Solutions
-                  </h4>
-                  <p>{project.challenges}</p>
-                </section>
-              )}
-
-              {project.screenshots && project.screenshots.length > 0 && (
-                <section className="case-block">
-                  <h4>Screenshots</h4>
+            <div className="modal-body" ref={bodyRef} tabIndex={0} aria-label="Project details">
+              <section className="modal-visual-stage" aria-label="Project preview and screenshots">
+                {hasScreenshots ? (
                   <div className="case-screenshots-grid">
                     {project.screenshots.map((shot) => (
                       <figure key={shot.src} className="case-screenshot-item">
@@ -289,67 +250,121 @@ export default function ProjectModal({ project, originOffsetY = 18, onClose }) {
                       </figure>
                     ))}
                   </div>
+                ) : (
+                  <div className="modal-preview-frame">
+                    <ProjectVisual project={project} />
+                    <p className="modal-preview-caption">
+                      <ImageIcon size={13} aria-hidden="true" />
+                      <span>
+                        Interactive UI preview · Add image files to{" "}
+                        <code>project.screenshots</code> anytime.
+                      </span>
+                    </p>
+                  </div>
+                )}
+              </section>
+
+              <div className="case-study-grid">
+                <section className="case-block">
+                  <h4>Problem Statement</h4>
+                  <p>{project.problem}</p>
+                </section>
+                <section className="case-block">
+                  <h4>Proposed Solution</h4>
+                  <p>{project.solution}</p>
+                </section>
+              </div>
+
+              <section className="case-block">
+                <h4>
+                  <Layers size={15} aria-hidden="true" /> Key Features
+                </h4>
+                <ul className="case-feature-list">
+                  {project.features.map((feature) => (
+                    <li key={feature}>
+                      <CheckCircle2 size={15} aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="case-block">
+                <h4>
+                  <Wrench size={15} aria-hidden="true" /> My Contribution
+                </h4>
+                <p className="case-contribution-note">{project.contribution}</p>
+              </section>
+
+              {project.architecture && (
+                <section className="case-block">
+                  <h4>
+                    <Cpu size={15} aria-hidden="true" /> Architecture &amp; Technical Implementation
+                  </h4>
+                  <p>{project.architecture}</p>
+                </section>
+              )}
+
+              {project.challenges && (
+                <section className="case-block">
+                  <h4>
+                    <AlertTriangle size={15} aria-hidden="true" /> Challenges &amp; Solutions
+                  </h4>
+                  <p>{project.challenges}</p>
                 </section>
               )}
 
               <section className="case-block">
                 <h4>Technologies Used</h4>
-                <div className="project-tech-list">
+                <div className="modal-tech-list">
                   {project.technologies.map((tech) => (
                     <span key={tech}>{tech}</span>
                   ))}
                 </div>
               </section>
+            </div>
 
-              <div className="modal-links">
-                {project.repoUrl ? (
-                  <m.a
-                    className="paper-button paper-button-primary"
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                    transition={TAP_SPRING}
-                  >
-                    <Github size={16} /> View Repository
-                  </m.a>
-                ) : (
-                  <m.a
-                    className="paper-button paper-button-outline"
-                    href={project.fallbackGithub}
-                    target="_blank"
-                    rel="noreferrer"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                    transition={TAP_SPRING}
-                  >
-                    <Github size={16} /> {project.repoLabel}
-                  </m.a>
-                )}
+            <div className="modal-links">
+              {project.repoUrl ? (
+                <m.a
+                  className="paper-button paper-button-primary"
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                  transition={TAP_SPRING}
+                >
+                  <Github size={16} aria-hidden="true" /> View Repository
+                </m.a>
+              ) : (
+                <m.a
+                  className="paper-button paper-button-outline"
+                  href={project.fallbackGithub}
+                  target="_blank"
+                  rel="noreferrer"
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                  transition={TAP_SPRING}
+                >
+                  <Github size={16} aria-hidden="true" /> {project.repoLabel}
+                </m.a>
+              )}
 
-                {project.liveUrl ? (
-                  <m.a
-                    className="paper-button paper-button-primary"
-                    href={project.liveUrl}
-                    target={project.isSelf ? undefined : "_blank"}
-                    rel={project.isSelf ? undefined : "noreferrer"}
-                    onClick={project.isSelf ? onClose : undefined}
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                    transition={TAP_SPRING}
-                  >
-                    <ExternalLink size={16} /> {project.liveLabel}
-                  </m.a>
-                ) : (
-                  <span className="modal-placeholder-chip">
-                    <Info size={14} /> Live demo: {project.liveLabel}
-                  </span>
-                )}
-              </div>
-
-              {!project.repoUrl && (
-                <p className="modal-honesty-note">
-                  Dedicated repository and live demo URLs are intentionally left blank until
-                  verified links are added in <code>src/data/portfolioData.js</code>.
-                </p>
+              {project.liveUrl ? (
+                <m.a
+                  className="paper-button paper-button-primary"
+                  href={project.liveUrl}
+                  target={project.isSelf ? undefined : "_blank"}
+                  rel={project.isSelf ? undefined : "noreferrer"}
+                  onClick={project.isSelf ? onClose : undefined}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                  transition={TAP_SPRING}
+                >
+                  <ExternalLink size={16} aria-hidden="true" /> {project.liveLabel}
+                </m.a>
+              ) : (
+                <span className="modal-placeholder-chip">
+                  <Info size={14} aria-hidden="true" /> Live demo: {project.liveLabel}
+                </span>
               )}
             </div>
           </m.div>
