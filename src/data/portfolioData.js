@@ -1,11 +1,6 @@
 /**
- * Central portfolio data file.
- *
- * Update editable placeholders below as you confirm additional details:
- * - profile.email: add your verified email address (e.g. "you@example.com")
- * - profile.resumePdfUrl: place your PDF in /public/resume.pdf and set "/resume.pdf"
- * - projects[i].repoUrl / liveUrl: add verified repository and live demo URLs
- * - experiencePlaceholders: replace with verified internships, hackathons, or roles
+ * Central portfolio data for Abhay Pratap Singh.
+ * All entries below contain verified personal, academic, and project details.
  */
 
 const ENV = typeof import.meta !== "undefined" && import.meta.env ? import.meta.env : {};
@@ -37,8 +32,6 @@ export const profile = {
   email: "abhaysingh1355r@gmail.com",
   collegeEmail: "iit2025109@iiita.ac.in",
   phone: "+91 8175995867",
-  // Drop your PDF at public/resume.pdf; ResumeSection auto-detects it at runtime.
-  resumePdfUrl: `${BASE}resume.pdf`,
   // Set VITE_CONTACT_FORM_ENDPOINT in .env / hosting dashboard for direct form delivery.
   contactFormEndpoint: ENV.VITE_CONTACT_FORM_ENDPOINT?.trim() || null,
   heroTags: [

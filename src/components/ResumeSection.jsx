@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { m } from "framer-motion";
-import { Download, Printer, Info } from "lucide-react";
+import { Printer, Info } from "lucide-react";
 
 const TAP_SPRING = { type: "spring", duration: 0.22, bounce: 0 };
 import {
@@ -13,28 +13,6 @@ import {
 } from "../data/portfolioData";
 
 export default function ResumeSection() {
-  const [hasPdf, setHasPdf] = useState(false);
-
-  useEffect(() => {
-    if (!profile.resumePdfUrl) return undefined;
-    let cancelled = false;
-
-    fetch(profile.resumePdfUrl, { method: "HEAD" })
-      .then((res) => {
-        const type = res.headers.get("content-type") || "";
-        if (!cancelled && res.ok && type.toLowerCase().includes("application/pdf")) {
-          setHasPdf(true);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setHasPdf(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const handlePrintResume = () => {
     window.print();
   };
@@ -50,31 +28,18 @@ export default function ResumeSection() {
       </div>
 
       <div className="resume-toolbar">
-        {hasPdf && (
-          <m.a
-            className="paper-button paper-button-primary"
-            href={profile.resumePdfUrl}
-            download="Abhay-Pratap-Singh-Resume.pdf"
-            whileTap={{ scale: 0.96 }}
-            transition={TAP_SPRING}
-          >
-            <Download size={16} /> Download Resume PDF
-          </m.a>
-        )}
         <m.button
           type="button"
-          className={`paper-button ${hasPdf ? "paper-button-outline" : "paper-button-primary"}`}
+          className="paper-button paper-button-primary"
           onClick={handlePrintResume}
           whileTap={{ scale: 0.96 }}
           transition={TAP_SPRING}
         >
-          <Printer size={16} /> {hasPdf ? "Print / Save as PDF" : "Download / Print Resume"}
+          <Printer size={16} /> Download / Print Resume
         </m.button>
         <span className="resume-toolbar-note">
           <Info size={14} aria-hidden="true" />
-          {hasPdf
-            ? "Verified PDF ready for direct download, or print this ATS view."
-            : "Print-to-PDF layout active (drop a static PDF at public/resume.pdf anytime to enable direct file download)."}
+          Opens your browser print dialog to save a clean one-page ATS PDF.
         </span>
       </div>
 

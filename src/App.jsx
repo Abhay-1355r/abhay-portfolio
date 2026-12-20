@@ -27,6 +27,7 @@ import ProjectModal from "./components/ProjectModal";
 import Lightbox from "./components/Lightbox";
 import ResumeSection from "./components/ResumeSection";
 import ContactSection from "./components/ContactSection";
+import NotFound from "./components/NotFound";
 import {
   profile,
   aboutPrinciples,
@@ -710,22 +711,33 @@ export default function App() {
 
   const toggleTheme = () => setTheme((current) => (current === "dark" ? "light" : "dark"));
 
+  const isNotFound = (() => {
+    if (typeof window === "undefined") return false;
+    const base = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+    const path = window.location.pathname.replace(/\/+$/, "");
+    return path !== "" && path !== base && path !== `${base}/index.html`;
+  })();
+
   return (
     <LazyMotion features={domMax}>
       <MotionConfig reducedMotion="user">
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
-        <main id="main">
-          <Hero />
-          <About />
-          <Projects onSelectProject={handleSelectProject} />
-          <Education />
-          <Skills />
-          <Experience />
-          <Journey />
-          <ResumeSection />
-          <LifeGallery onOpenPhoto={setLightboxIndex} />
-          <ContactSection />
-        </main>
+        {isNotFound ? (
+          <NotFound />
+        ) : (
+          <main id="main">
+            <Hero />
+            <About />
+            <Projects onSelectProject={handleSelectProject} />
+            <Education />
+            <Skills />
+            <Experience />
+            <Journey />
+            <ResumeSection />
+            <LifeGallery onOpenPhoto={setLightboxIndex} />
+            <ContactSection />
+          </main>
+        )}
         <Footer />
 
         <ProjectModal

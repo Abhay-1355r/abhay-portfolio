@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abhay-portfolio-two-indol.vercel.app/sitemap.xml

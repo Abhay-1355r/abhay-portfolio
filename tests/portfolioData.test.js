@@ -66,6 +66,8 @@ test("all referenced public images exist on disk", () => {
   assert.ok(fs.existsSync(path.join(ROOT, "public", "images/portfolio/hero-portrait.jpg")));
   assert.ok(fs.existsSync(path.join(ROOT, "public", "images/portfolio/about-portrait.jpg")));
   assert.ok(fs.existsSync(path.join(ROOT, "public", "images/portfolio/desk.jpg")));
+  assert.ok(fs.existsSync(path.join(ROOT, "public", "robots.txt")));
+  assert.ok(fs.existsSync(path.join(ROOT, "public", "sitemap.xml")));
 });
 
 test("education and skills data are consistent", () => {
