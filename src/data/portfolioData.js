@@ -19,6 +19,11 @@ export function isValidHttpUrl(value) {
 export const sectionConfig = {
   showProjects: true,
   showGithubRepos: true,
+  excludedGithubRepos: [
+    "abhay-portfolio",
+    "abhay_69",
+    "super-simple-group-live-chat",
+  ],
   showEducation: true,
   showSkills: true,
   showAchievements: true,

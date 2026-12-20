@@ -29,8 +29,16 @@ export default function GithubRepos() {
           setStatus("error");
           return;
         }
+        const excluded = new Set(
+          (sectionConfig.excludedGithubRepos || ["abhay-portfolio"]).map((name) =>
+            name.toLowerCase()
+          )
+        );
         const filtered = data
-          .filter((repo) => !repo.fork && repo.name !== "abhay-portfolio")
+          .filter((repo) => {
+            const name = (repo.name || "").toLowerCase();
+            return !repo.fork && !excluded.has(name);
+          })
           .slice(0, 4);
         setRepos(filtered);
         setStatus("ready");
