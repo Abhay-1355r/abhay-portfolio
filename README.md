@@ -38,3 +38,8 @@ Copy `.env.example` to `.env` if you want direct contact-form delivery:
 
 - **Vercel (Primary)**: Connected to `Abhay-1355r/abhay-portfolio` (`main` branch). Every push to `main` automatically runs `npm run build` (`dist/`) and updates https://abhay-portfolio-two-indol.vercel.app/.
 - **GitHub Pages (Optional)**: Build with `npx vite build --base=/abhay-portfolio/` and push `dist/` to `gh-pages`.
+
+## License
+
+[MIT](LICENSE)
+
